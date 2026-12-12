@@ -15,5 +15,5 @@ typer==0.29.1
 isodate==0.7.2
 whitenoise==6.12.0
 typing-extensions==4.16.0
-granian==2.8.9
-granian[pname]==2.8.9
+granian==2.8.10
+granian[pname]==2.8.10
