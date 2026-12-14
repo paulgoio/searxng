@@ -24,12 +24,6 @@ GitLab : https://paulgo.dev/paulgoio/searxng
 
 
 
-### Production Setup
-
-Check out the `docker-compose.yml` file in this repo for reference
-
-
-
 ### Development
 
 * Clone this repo: ```git clone https://github.com/paulgoio/searxng.git```
