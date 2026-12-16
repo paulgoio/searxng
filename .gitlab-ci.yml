@@ -4,19 +4,19 @@ stages:
 
 include:
   # build and push feature branches to local gitlab registry
-  - component: $CI_SERVER_FQDN/infra/templates/docker-buildx@0.11.3
+  - component: $CI_SERVER_FQDN/infra/templates/docker-buildx@0.12.0
     rules:
       - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
 
   # build and push production on main branch
-  - component: $CI_SERVER_FQDN/infra/templates/docker-buildx@0.11.3
+  - component: $CI_SERVER_FQDN/infra/templates/docker-buildx@0.12.0
     inputs:
       docker-tag: $HARBOR_HOST/${HARBOR_PROJECT}/$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME:production
     rules:
       - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
   # add commit to deployment repo with newly build version
-  - component: $CI_SERVER_FQDN/infra/templates/create-commit@0.11.3
+  - component: $CI_SERVER_FQDN/infra/templates/create-commit@0.12.0
     inputs:
       gitlab-token: ${GITLAB_DEPLOY_TOKEN}
       target-project: infra/vps01-prd-ifg-fra
